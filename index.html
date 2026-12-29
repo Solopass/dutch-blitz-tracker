@@ -23,7 +23,7 @@
       --border-strong: #37465e;
       --text: #e9eef5;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --text-dim: #8a9bb0;
       --danger: #f43f5e;
       --danger-soft: rgba(244, 63, 94, 0.14);
       --success: #10b981;
@@ -57,7 +57,7 @@
       --border-strong: #94a3b8;
       --text: #0f172a;
       --text-muted: #475569;
-      --text-dim: #64748b;
+      --text-dim: #52627a;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
     }
 
@@ -945,7 +945,7 @@
       display: block;
       font-size: 10.5px;
       font-family: var(--mono);
-      color: var(--text-dim);
+      color: var(--text-muted);
       margin-top: 2px;
     }
 
@@ -1873,14 +1873,14 @@
         <h2 id="settingsTitle">Settings</h2>
         <button class="btn ghost sm icon-only" id="closeSettingsBtn" type="button" aria-label="Close settings">✕</button>
       </div>
-      <div class="drawer-tabs" role="tablist">
-        <button class="drawer-tab active" data-stab="rules" type="button">Rules</button>
-        <button class="drawer-tab" data-stab="theme" role="tab" type="button">Theme</button>
-        <button class="drawer-tab" data-stab="display" role="tab" type="button">Display</button>
-        <button class="drawer-tab" data-stab="audio" role="tab" type="button">Audio</button>
-        <button class="drawer-tab" data-stab="a11y" role="tab" type="button">Accessibility</button>
-        <button class="drawer-tab" data-stab="players" type="button">Players</button>
-        <button class="drawer-tab" data-stab="data" type="button">Data</button>
+      <div class="drawer-tabs" role="tablist" aria-label="Settings sections">
+        <button class="drawer-tab active" data-stab="rules" role="tab" aria-selected="true" type="button">Rules</button>
+        <button class="drawer-tab" data-stab="theme" role="tab" aria-selected="false" type="button">Theme</button>
+        <button class="drawer-tab" data-stab="display" role="tab" aria-selected="false" type="button">Display</button>
+        <button class="drawer-tab" data-stab="audio" role="tab" aria-selected="false" type="button">Audio</button>
+        <button class="drawer-tab" data-stab="a11y" role="tab" aria-selected="false" type="button">Accessibility</button>
+        <button class="drawer-tab" data-stab="players" role="tab" aria-selected="false" type="button">Players</button>
+        <button class="drawer-tab" data-stab="data" role="tab" aria-selected="false" type="button">Data</button>
       </div>
       <div class="drawer-body" id="settingsBody"></div>
     </div>
@@ -1914,21 +1914,21 @@
         </p>
         <div class="field-row">
           <div>
-            <div class="field-title">Archive current game first</div>
-            <div class="field-desc">Save finished/in-progress scores to your Archive & all-time leaderboard</div>
+            <div class="field-title" id="archiveBeforeNewChk-label">Archive current game first</div>
+            <div class="field-desc" id="archiveBeforeNewChk-desc">Save finished/in-progress scores to your Archive & all-time leaderboard</div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="archiveBeforeNewChk" checked />
+            <input type="checkbox" id="archiveBeforeNewChk" aria-labelledby="archiveBeforeNewChk-label" aria-describedby="archiveBeforeNewChk-desc" checked />
             <span class="switch-slider"></span>
           </label>
         </div>
         <div class="field-row">
           <div>
-            <div class="field-title">Reset round timer</div>
-            <div class="field-desc">Set stopwatch back to 00:00</div>
+            <div class="field-title" id="resetTimerNewChk-label">Reset round timer</div>
+            <div class="field-desc" id="resetTimerNewChk-desc">Set stopwatch back to 00:00</div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="resetTimerNewChk" checked />
+            <input type="checkbox" id="resetTimerNewChk" aria-labelledby="resetTimerNewChk-label" aria-describedby="resetTimerNewChk-desc" checked />
             <span class="switch-slider"></span>
           </label>
         </div>
@@ -2142,7 +2142,7 @@
 
       function escCss(val) {
         const s = String(val ?? "");
-        if (window.CSS && typeof window.CSS.escape === "function") return window.escCss(s);
+        if (window.CSS && typeof window.CSS.escape === "function") return window.CSS.escape(s);
         return s.replace(/["\\]/g, "\\$&");
       }
 
@@ -2980,7 +2980,7 @@
                 <div class="score-gap">${gapText}</div>
               </div>
               ${target > 0 && state.settings.showProgressBar ? `
-                <div class="progress-track" aria-label="Progress toward target">
+                <div class="progress-track" role="progressbar" aria-label="Progress toward target for ${esc(st.player.name)}" aria-valuemin="0" aria-valuemax="${target}" aria-valuenow="${Math.min(target, Math.max(0, st.total))}">
                   <div class="progress-fill" style="width:${pct.toFixed(1)}%;background:${esc(st.player.color)};"></div>
                 </div>
               ` : ""}
@@ -3736,11 +3736,11 @@
             </div>
             <div class="field-row">
               <div>
-                <div class="field-title">Strict single Blitz per round</div>
-                <div class="field-desc">Selecting Blitz on a player clears any other Blitz mark</div>
+                <div class="field-title" id="setStrictBlitz-label">Strict single Blitz per round</div>
+                <div class="field-desc" id="setStrictBlitz-desc">Selecting Blitz on a player clears any other Blitz mark</div>
               </div>
               <label class="switch">
-                <input type="checkbox" id="setStrictBlitz" ${s.strictSingleBlitz ? "checked" : ""} />
+                <input type="checkbox" id="setStrictBlitz" aria-labelledby="setStrictBlitz-label" aria-describedby="setStrictBlitz-desc" ${s.strictSingleBlitz ? "checked" : ""} />
                 <span class="switch-slider"></span>
               </label>
             </div>
@@ -3759,11 +3759,11 @@
             ${toggleRow("setAutoAdvDealer", "Auto-advance Dealer each round", "Move Dealer badge to the next player after submitting", s.autoAdvanceDealer)}
             <div class="field-row">
               <div>
-                <div class="field-title">Tournament / Series Mode</div>
-                <div class="field-desc">Track match wins across rematches</div>
+                <div class="field-title" id="setSeriesActive-label">Tournament / Series Mode</div>
+                <div class="field-desc" id="setSeriesActive-desc">Track match wins across rematches</div>
               </div>
               <label class="switch">
-                <input type="checkbox" id="setSeriesActive" ${state.series && state.series.active ? "checked" : ""} />
+                <input type="checkbox" id="setSeriesActive" aria-labelledby="setSeriesActive-label" aria-describedby="setSeriesActive-desc" ${state.series && state.series.active ? "checked" : ""} />
                 <span class="switch-slider"></span>
               </label>
             </div>
@@ -3957,13 +3957,13 @@
                     </select>
                     <input class="text-input" type="text" maxlength="28" value="${esc(p.name)}" data-player-name="${esc(p.id)}" aria-label="Player name" />
                     <input type="color" value="${esc(p.color)}" data-player-color="${esc(p.id)}" style="width:32px;height:32px;border:none;background:none;cursor:pointer;padding:0;" aria-label="Player color" />
-                    <button class="btn ghost sm icon-only" type="button" data-move-player="${esc(p.id)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Move up">↑</button>
-                    <button class="btn ghost sm icon-only" type="button" data-move-player="${esc(p.id)}" data-dir="1" ${idx === state.players.length - 1 ? "disabled" : ""} title="Move down">↓</button>
+                    <button class="btn ghost sm icon-only" type="button" data-move-player="${esc(p.id)}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Move up" aria-label="Move ${esc(p.name)} up">↑</button>
+                    <button class="btn ghost sm icon-only" type="button" data-move-player="${esc(p.id)}" data-dir="1" ${idx === state.players.length - 1 ? "disabled" : ""} title="Move down" aria-label="Move ${esc(p.name)} down">↓</button>
                     ${isConfirm ? `
                       <button class="btn danger sm" type="button" data-confirm-remove-player="${esc(p.id)}">Remove</button>
                       <button class="btn sm" type="button" data-cancel-remove-player="1">Cancel</button>
                     ` : `
-                      <button class="btn ghost sm icon-only" type="button" data-remove-player="${esc(p.id)}" ${state.players.length <= 2 ? "disabled" : ""} title="Remove player">✕</button>
+                      <button class="btn ghost sm icon-only" type="button" data-remove-player="${esc(p.id)}" ${state.players.length <= 2 ? "disabled" : ""} title="Remove player" aria-label="Remove ${esc(p.name)}">✕</button>
                     `}
                   </div>
                 `;
@@ -3972,7 +3972,7 @@
             <span class="field-desc">Tip: Removing a player can be undone immediately with Ctrl+Z.</span>
             <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
             <div class="field">
-              <label>Saved Player Groups / Presets</label>
+              <label for="newPresetNameInp">Saved Player Groups / Presets</label>
               <div style="display:flex;gap:6px;">
                 <input class="text-input" id="newPresetNameInp" type="text" maxlength="28" placeholder="e.g. Family, Friday Crew" />
                 <button class="btn sm primary" id="savePresetBtn" type="button">Save Group</button>
@@ -3988,7 +3988,7 @@
                       </div>
                       <div style="display:flex;gap:4px;">
                         <button class="btn sm" type="button" data-load-preset="${esc(pr.id)}">Load</button>
-                        <button class="btn ghost sm icon-only" type="button" data-del-preset="${esc(pr.id)}" title="Delete preset">✕</button>
+                        <button class="btn ghost sm icon-only" type="button" data-del-preset="${esc(pr.id)}" title="Delete preset" aria-label="Delete preset ${esc(pr.name)}">✕</button>
                       </div>
                     </div>
                   `).join("")}
@@ -4036,14 +4036,16 @@
       }
 
       function toggleRow(id, title, desc, checked) {
+        const titleId = `${id}-label`;
+        const descId = `${id}-desc`;
         return `
           <div class="field-row">
             <div>
-              <div class="field-title">${title}</div>
-              <div class="field-desc">${desc}</div>
+              <div class="field-title" id="${titleId}">${title}</div>
+              <div class="field-desc" id="${descId}">${desc}</div>
             </div>
             <label class="switch">
-              <input type="checkbox" id="${id}" ${checked ? "checked" : ""} />
+              <input type="checkbox" id="${id}" aria-labelledby="${titleId}" aria-describedby="${descId}" ${checked ? "checked" : ""} />
               <span class="switch-slider"></span>
             </label>
           </div>
@@ -4774,11 +4776,11 @@
           </div>
           <div class="field-row">
             <div>
-              <div class="field-title">Called Blitz!</div>
-              <div class="field-desc">Mark if this player emptied their Blitz pile</div>
+              <div class="field-title" id="editBlitzChk-label">Called Blitz!</div>
+              <div class="field-desc" id="editBlitzChk-desc">Mark if this player emptied their Blitz pile</div>
             </div>
             <label class="switch">
-              <input type="checkbox" id="editBlitzChk" ${sc.blitz ? "checked" : ""} />
+              <input type="checkbox" id="editBlitzChk" aria-labelledby="editBlitzChk-label" aria-describedby="editBlitzChk-desc" ${sc.blitz ? "checked" : ""} />
               <span class="switch-slider"></span>
             </label>
           </div>
